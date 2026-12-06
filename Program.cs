@@ -6,47 +6,63 @@ namespace OOP_in_C_
     class Program
     {
         static void Main(string[] args)
-        { 
-            List<PDF> PDF_Format = new List<PDF>();
+        {
+            List<PDF> documents = new List<PDF>();
 
-            Console.Clear();
-            PDF_Format.Add(new PDF());
-            PDF_Format[0].Name = "Идиот или гений?";
-            PDF_Format[0].Author = "Мелани Митчелл";
-            PDF_Format[0].Theme = "Нейронные сети";
-            PDF_Format[0].Keywords = new string[] { "Нейронные сети", "Искусственный интеллект" };
-            PDF_Format[0].Path = "https://u.to/hkP_Gw";
-            PDF_Format[0].DateOfCreation = "2022";
-            PDF_Format[0].DateOfChange = "";
-            PDF_Format[0].Password = "";
-            PDF_Format[0].Size = "";
-            PDF_Format[0].PrintValues();
+            if (!Console.IsOutputRedirected)
+            {
+                Console.Clear();
+            }
 
-            PDF_Format.Add(new PDF());
-            PDF_Format[1].Name = "C# 9.0. Карманный справочник";
-            PDF_Format[1].Author = "Джозеф Албахари, Бен Албахари";
-            PDF_Format[1].Theme = "C# 9.0. Карманный справочник";
-            PDF_Format[1].Keywords = new string[] { "C#" };
-            PDF_Format[1].Path = "https://u.to/eVoCHA";
-            PDF_Format[1].DateOfCreation = "2021";
-            PDF_Format[1].DateOfChange = "";
-            PDF_Format[1].Password = "";
-            PDF_Format[1].Size = "1 Mb";
-            PDF_Format[1].PrintValues();
+            documents.Add(new PDF
+            {
+                Name = "Идиот или гений?",
+                Author = "Мелани Митчелл",
+                Theme = "Нейронные сети",
+                Keywords = new[] { "Нейронные сети", "Искусственный интеллект" },
+                Path = "https://u.to/hkP_Gw",
+                DateOfCreation = "2022",
+                DateOfChange = "",
+                Password = "",
+                Size = ""
+            });
 
-            PDF_Format.Add(new PDF());
-            PDF_Format[2].Name = "C# 7.0. Карманный справочник";
-            PDF_Format[2].Author = "Джозеф Албахари, Бен Албахари";
-            PDF_Format[2].Theme = "C# 9.0. Карманный справочник";
-            PDF_Format[2].Keywords = new string[] { "C#" };
-            PDF_Format[2].Path = "https://u.to/9GACHA";
-            PDF_Format[2].DateOfCreation = "2017";
-            PDF_Format[2].DateOfChange = "";
-            PDF_Format[2].Password = "";
-            PDF_Format[2].Size = "10 Mb";
-            PDF_Format[2].PrintValues();
+            documents.Add(new PDF
+            {
+                Name = "C# 9.0. Карманный справочник",
+                Author = "Джозеф Албахари, Бен Албахари",
+                Theme = "C# 9.0. Карманный справочник",
+                Keywords = new[] { "C#" },
+                Path = "https://u.to/eVoCHA",
+                DateOfCreation = "2021",
+                DateOfChange = "",
+                Password = "",
+                Size = "1 Mb"
+            });
 
-            Console.ReadKey();
+            documents.Add(new PDF
+            {
+                Name = "C# 7.0. Карманный справочник",
+                Author = "Джозеф Албахари, Бен Албахари",
+                Theme = "C# 7.0. Карманный справочник",
+                Keywords = new[] { "C#" },
+                Path = "https://u.to/9GACHA",
+                DateOfCreation = "2017",
+                DateOfChange = "",
+                Password = "",
+                Size = "10 Mb"
+            });
+
+            foreach (PDF doc in documents)
+            {
+                doc.PrintValues();
+                Console.WriteLine();
+            }
+
+            if (!Console.IsInputRedirected)
+            {
+                Console.ReadKey();
+            }
         }
     }
 }
